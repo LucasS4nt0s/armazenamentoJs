@@ -66,8 +66,24 @@ limparApelido.addEventListener('click', function(){
 localStorage.removeItem("apelidoUsuario");
 apelidoSalvo.textContent = "Visitante";
 
-})
+});
 
+
+const tema = document.querySelector('#btn-tema');
+const temaPreferido = localStorage.getItem('temaPreferido');
+
+  if (temaPreferido === 'claro') {
+    document.body.classList.add('tema-claro');
+  } else {
+    document.body.classList.remove('tema-escuro');
+  }
+
+
+tema.addEventListener('click', function() {
+  document.body.classList.toggle('tema-claro');
+  const temasalvo = localStorage.getItem('temaPreferido');
+  localStorage.setItem('temaPreferido', temasalvo === 'claro' ? 'escuro' : 'claro');
+});
 
 
 
@@ -89,10 +105,26 @@ apelidoSalvo.textContent = "Visitante";
    ========================================================================== */
 
 // Escreva o código do Bloco 3 abaixo:
+const formAnotacao = document.querySelector('#form-anotacao');
+const inputAnotacao = document.querySelector('#input-anotacao');
+const listaAnotacoes = document.querySelector('#lista-anotacoes');
+const totalAnotacoes = document.querySelector('#total-anotacoes');
 
+let minhasNotas = JSON.parse(localStorage.getItem('minhasNotas')) || [];
 
+function renderizarNotas() {
+  listaAnotacoes.innerHTML = '';
+  minhasNotas.forEach((nota) {
+    const li = document.createElement('li');
+    li.textContent = nota;
+    listaAnotacoes.appendChild(li);
+  });
+  totalAnotacoes.textContent = minhasNotas.length;
 
-
+  if (minhasNotas.length === 0) {
+    listaAnotacoes.innerHTML = '<li>Nenhuma anotação salva.</li>';
+  }
+}
 
 /* ==========================================================================
    BLOCO 4: LIMPEZA COMPLETA DA LISTA NO STORAGE
