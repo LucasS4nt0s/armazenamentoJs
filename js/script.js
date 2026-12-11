@@ -103,28 +103,42 @@ tema.addEventListener('click', function() {
      array atualizado no localStorage usando JSON.stringify(), limpe o formulário
      e chame renderizarNotas().
    ========================================================================== */
-
-// Escreva o código do Bloco 3 abaixo:
 const formAnotacao = document.querySelector('#form-anotacao');
 const inputAnotacao = document.querySelector('#input-anotacao');
 const listaAnotacoes = document.querySelector('#lista-anotacoes');
 const totalAnotacoes = document.querySelector('#total-anotacoes');
 
-let minhasNotas = JSON.parse(localStorage.getItem('minhasNotas')) || [];
+let notas = JSON.parse(localStorage.getItem('minhasNotas')) || [];
 
 function renderizarNotas() {
   listaAnotacoes.innerHTML = '';
-  minhasNotas.forEach((nota) {
+
+  notas.forEach((nota) => {
     const li = document.createElement('li');
     li.textContent = nota;
     listaAnotacoes.appendChild(li);
   });
-  totalAnotacoes.textContent = minhasNotas.length;
 
-  if (minhasNotas.length === 0) {
-    listaAnotacoes.innerHTML = '<li>Nenhuma anotação salva.</li>';
-  }
+  totalAnotacoes.textContent = notas.length;
 }
+
+
+renderizarNotas();
+
+formAnotacao.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const textoNota = inputAnotacao.value.trim();
+
+  if (textoNota !== '') {
+    notas.push(textoNota);
+    localStorage.setItem('minhasNotas', JSON.stringify(notas));
+    formAnotacao.reset();
+
+    renderizarNotas();
+  }
+
+  });
+
 
 /* ==========================================================================
    BLOCO 4: LIMPEZA COMPLETA DA LISTA NO STORAGE
@@ -137,4 +151,10 @@ function renderizarNotas() {
 
 // Escreva o código do Bloco 4 abaixo:
 
+const btnLimparNotas = document.querySelector('#btn-limpar-notas');
 
+btnLimparNotas.addEventListener('click', () => {
+  minhasNotas = [];
+  localStorage.removeItem('minhasNotas');
+  renderizarNotas();
+});
